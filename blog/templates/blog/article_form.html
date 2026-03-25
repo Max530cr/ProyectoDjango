@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Artículo</title>
+</head>
+<body>
+    <h2>Nuevo Artículo</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Guardar</button>
+        <a href="{% url 'article_list' %}">Cancelar</a>
+    </form>
+</body>
+</html>

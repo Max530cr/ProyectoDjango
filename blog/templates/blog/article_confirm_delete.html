@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Artículo</title>
+</head>
+<body>
+    <h2>Confirmar Eliminación</h2>
+
+    <p>¿Estás completamente seguro de que deseas eliminar el artículo <strong>"{{ article.title }}"</strong>?</p>
+    <p>Esta acción no se puede deshacer.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="color: red;">Sí, eliminar definitivamente</button>
+        <a href="{% url 'article_list' %}">Cancelar y regresar</a>
+    </form>
+</body>
+</html>

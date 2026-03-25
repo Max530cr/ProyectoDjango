@@ -1,0 +1,30 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Titulo de la pagina</title>
+</head>
+<body>
+<h1>Hola Mundo</h1>
+{{ name }}
+{{ age }}
+{{ message }}
+
+{% for item in example_list %}
+    {{ item }}<br>
+{% endfor %}
+
+{% if request.user.is_authenticated %}
+    <p>Usuario: {{ request.user.username }}</p>
+
+    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesion</button>
+    </form>
+
+{% else %}
+    <a href="{% url 'login' %}">Iniciar sesion</a>
+{% endif %}
+</body>
+</html>
